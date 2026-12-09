@@ -1,0 +1,8 @@
+{
+  "name": "Kassy Araújo | Design de Sobrancelhas & Estética Facial",
+  "description": "Estúdio Kassy Araújo — Design de sobrancelhas personalizado com visagismo, brow lamination, spa botânico e cuidados faciais em uma experiência editorial, acolhedora e natural.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
