@@ -73,7 +73,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
           : 'bg-[#FAF8F5]/92 backdrop-blur-sm border-b border-[#E4D9D2]/50 py-0'
       }`}
     >
-      <div className="mx-auto flex items-center justify-between gap-8 max-w-[1260px] px-5 sm:px-8 h-16">
+      <div className="mx-auto flex items-center justify-between gap-3 lg:gap-8 max-w-[1260px] px-4 md:px-5 lg:px-8 h-16">
         {/* Zone 1: Brand mark */}
         <a
           href="#inicio"
@@ -84,14 +84,14 @@ export function Header({ onNavigateSection }: HeaderProps) {
           <BrandLogo
             variant="light"
             size="sm"
-            className="h-[38px] sm:h-[46px] w-auto"
+            className="h-[36px] sm:h-[38px] md:h-[34px] lg:h-[46px] w-auto"
           />
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Navegação principal"
-          className="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] font-normal tracking-[0.02em] text-[#262220]/85 transition-colors"
+          className="hidden md:flex items-center gap-3 lg:gap-7 xl:gap-8 text-[11.5px] lg:text-[13px] font-normal tracking-[0.01em] lg:tracking-[0.02em] text-[#262220]/85 transition-colors"
         >
           {NAV_LINKS.map((link) => {
             const isActive = isScrolled && activeHref === link.href;
@@ -119,7 +119,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
             href={whatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="atelier-cta hidden sm:inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#7D5550] hover:bg-[#5F483F] text-[#FFFFFF] text-[12.5px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 shadow-xs"
+            className="atelier-cta hidden sm:inline-flex items-center gap-2 lg:gap-2.5 pl-3 lg:pl-4 pr-1 lg:pr-1.5 py-1 lg:py-1.5 rounded-full bg-[#7D5550] hover:bg-[#5F483F] text-[#FFFFFF] text-[11.5px] lg:text-[12.5px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 shadow-xs"
           >
             <span>Agendar pelo WhatsApp</span>
             <span className="w-6 h-6 rounded-full bg-[#FAF8F5] text-[#262220] flex items-center justify-center">

@@ -240,6 +240,11 @@ export function TransformationShowcase() {
                   <p className="mt-1 font-serif text-[23px] text-[#FFFFFF]">
                     {current.maintenance}
                   </p>
+                  {current.maintenanceNote && (
+                    <p className="mt-1 text-[11.5px] font-light italic text-[#E6DBD4]/80">
+                      {current.maintenanceNote}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

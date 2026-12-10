@@ -5,7 +5,6 @@ import {
   Instagram,
   Mail,
   MapPin,
-  Phone,
 } from 'lucide-react';
 import {
   buildWhatsAppUrl,
@@ -28,8 +27,6 @@ export function Footer({ onNavigateSection }: FooterProps) {
   const finalWhatsAppUrl = buildWhatsAppUrl(
     'Olá Kassy! Quero garantir meu horário no estúdio. Quais são as próximas datas disponíveis?'
   );
-
-  const telHref = `tel:+${STUDIO_INFO.whatsappDigits}`;
 
   return (
     <>
@@ -169,13 +166,6 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors"
                 >
                   <Mail className="w-4 h-4 stroke-[1.6]" aria-hidden="true" />
-                </a>
-                <a
-                  href={telHref}
-                  aria-label="Ligar para o estúdio"
-                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors"
-                >
-                  <Phone className="w-4 h-4 stroke-[1.6]" aria-hidden="true" />
                 </a>
               </div>
             </div>

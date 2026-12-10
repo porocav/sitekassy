@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   buildWhatsAppUrl,
-  QUICK_PROOF_STATS,
   STUDIO_ASSETS,
 } from '../data/studioData';
 import { KassyArchMark } from './HallmarkMarks';
@@ -14,7 +13,7 @@ export function HeroSection() {
   );
 
   return (
-    <section id="inicio" className="bg-paper-grain pt-20 sm:pt-22">
+    <section id="inicio" className="bg-paper-grain pt-20 sm:pt-22 pb-4 sm:pb-6">
       {/* 1. Hero Editorial em Campanha de Estúdio — Texto limpo à esquerda + Retrato 4:5 sem cortes à direita */}
       <div className="max-w-[1380px] mx-auto px-2.5 sm:px-5">
         <div className="relative w-full rounded-[22px] sm:rounded-[28px] overflow-hidden bg-[#332A26] text-[#FAF8F5] shadow-editorial ring-1 ring-inset ring-[#FAF8F5]/12">
@@ -73,7 +72,7 @@ export function HeroSection() {
               </div>
 
               <p className="mt-7 pt-5 border-t border-[#FAF8F5]/14 text-[12px] text-[#E6DBD4]/82 tabular-nums">
-                Terça a Sexta 09h–19h30 · Sábado 09h–16h · Atendimento com hora marcada
+                Terça a Sexta 09h–18h00 · Sábado 09h–16h · Atendimento com hora marcada
               </p>
             </motion.div>
 
@@ -109,34 +108,6 @@ export function HeroSection() {
               </div>
             </motion.div>
           </div>
-        </div>
-      </div>
-
-      {/* 2. Faixa de Prova Rápida */}
-      <div className="max-w-[1380px] mx-auto px-2.5 sm:px-5 mt-4">
-        <div
-          aria-label="Indicadores de experiência do estúdio"
-          className="rounded-[18px] bg-[#F2ECE7] border border-[#E4D9D2] px-6 sm:px-10 py-6 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 md:divide-x md:divide-[#E4D9D2]"
-        >
-          {QUICK_PROOF_STATS.map((stat, idx) => (
-            <div
-              key={stat.value}
-              className={`flex flex-col justify-center ${
-                idx === 0
-                  ? 'md:pr-8'
-                  : idx === 1
-                    ? 'md:px-8'
-                    : 'md:pl-8'
-              }`}
-            >
-              <p className="font-serif text-[28px] sm:text-[32px] leading-none text-[#262220] tabular-nums">
-                {stat.value}
-              </p>
-              <p className="mt-1.5 text-[13px] leading-[1.5] font-light text-[#5F5651]">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

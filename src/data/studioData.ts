@@ -39,6 +39,7 @@ export interface TransformationCase {
   protocolName: string;
   duration: string;
   maintenance: string;
+  maintenanceNote?: string;
   challenge: string;
   approach: string;
   outcome: string;
@@ -86,7 +87,7 @@ export const STUDIO_INFO = {
   addressLine2: 'Madalena · Recife — PE',
   phoneDisplay: '(81) 98773-5295',
   whatsappDigits: '5581987735295',
-  email: 'contato@kassyaraujo.com.br',
+  email: 'kassiellearaujo09@gmail.com',
   instagram: '@kassy_araujodesigner',
   instagramUrl: 'https://www.instagram.com/kassy_araujodesigner/',
   mapsUrl:
@@ -94,7 +95,7 @@ export const STUDIO_INFO = {
   guaranteeNote:
     'Você aprova todo o mapeamento no espelho antes de qualquer remoção.',
   hours: [
-    { day: 'Terça a Sexta', time: '09h00 – 19h30' },
+    { day: 'Terça a Sexta', time: '09h - 18h00' },
     { day: 'Sábado', time: '09h00 – 16h00' },
     { day: 'Domingo e Segunda', time: 'Fechado' },
   ],
@@ -110,21 +111,6 @@ export const NAV_LINKS = [
   { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Sobre Kassy', href: '#sobre' },
   { label: 'Dúvidas', href: '#duvidas' },
-] as const;
-
-export const QUICK_PROOF_STATS = [
-  {
-    value: '8+ anos',
-    label: 'de prática dedicada ao visagismo e saúde dos fios',
-  },
-  {
-    value: '+2.400',
-    label: 'clientes atendidas com hora marcada e biossegurança',
-  },
-  {
-    value: '4,98 / 5',
-    label: 'avaliação média em relatos verificados no WhatsApp e Instagram',
-  },
 ] as const;
 
 export const PROTOCOLS: Protocol[] = [
@@ -294,7 +280,8 @@ export const TRANSFORMATION_CASES: TransformationCase[] = [
     title: 'Limpeza precisa preservando o formato natural masculino',
     protocolName: 'Design Masculino',
     duration: '40 min',
-    maintenance: '20 a 30 dias',
+    maintenance: '05 a 10 dias',
+    maintenanceNote: '*depende do tipo de pele/prazo variável',
     challenge:
       'Excesso de fios dispersos ao redor do arco e entre as sobrancelhas fechando o olhar, com receio de afinar demais.',
     approach:
@@ -318,7 +305,8 @@ export const TRANSFORMATION_CASES: TransformationCase[] = [
     title: 'Equilíbrio do olhar respeitando a leveza dos fios',
     protocolName: 'Design Personalizado',
     duration: '50 min',
-    maintenance: '20 a 30 dias',
+    maintenance: '05 a 10 dias',
+    maintenanceNote: '*depende do tipo de pele/prazo variável',
     challenge:
       'Desnível entre os arcos e fios desalinhados que pesavam a expressão natural do rosto.',
     approach:
@@ -339,7 +327,8 @@ export const TRANSFORMATION_CASES: TransformationCase[] = [
     title: 'Sobrancelhas preenchidas com naturalidade no dia a dia',
     protocolName: 'Design com Henna',
     duration: '60 min',
-    maintenance: '20 a 30 dias',
+    maintenance: '05 a 10 dias',
+    maintenanceNote: '*depende do tipo de pele/prazo variável',
     challenge:
       'Pequenas falhas no corpo e cauda da sobrancelha que exigiam lápis e sombra toda manhã.',
     approach:
@@ -455,14 +444,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     number: '01.',
     question: 'Dói fazer o design, henna ou Brow Lamination?',
     answer:
-      'Não. Trabalhamos com pinçagem precisa, emoliência suave e compressas calmantes de camomila para tornar a sessão confortável mesmo em peles reativas. No Brow Lamination e no Spa você apenas sente o toque leve dos pincéis e escovinhas.',
+      'Trabalhamos com pinçagem precisa, emoliência suave e compressas calmantes de camomila para tornar a sessão confortável mesmo em peles reativas. No Brow Lamination e no Spa você apenas sente o toque leve dos pincéis e escovinhas.',
   },
   {
     id: 'faq-2',
     number: '02.',
     question: 'Quanto tempo dura o atendimento e o resultado?',
     answer:
-      'As sessões duram entre 40 e 75 minutos, sem pressa. O Design Personalizado (feminino ou masculino) mantém o formato limpo por 20 a 30 dias; a Henna suave dura de 7 a 12 dias na pele; e o Brow Lamination permanece alinhado por 45 a 60 dias.',
+      'As sessões duram entre 30 e 60 minutos, sem pressa. O Design Personalizado (feminino ou masculino) mantém o formato limpo por 05 a 10 dias (depende do tipo da pele/prazo variável); a Henna suave dura de 05 a 10 dias na pele; e o Brow Lamination permanece alinhado por 45 a 60 dias.',
   },
   {
     id: 'faq-3',
