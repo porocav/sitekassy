@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { buildWhatsAppUrl, type Protocol } from '../data/studioData';
 import { SafeImage } from './SafeImage';
@@ -12,10 +12,15 @@ export function ProtocolDetailModal({
   protocol,
   onClose,
 }: ProtocolDetailModalProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!protocol) return;
+    const previousFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -23,6 +28,7 @@ export function ProtocolDetailModal({
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKey);
+      previousFocused?.focus();
     };
   }, [protocol, onClose]);
 
@@ -45,6 +51,7 @@ export function ProtocolDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         <button
+          ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Fechar detalhes do serviço"
@@ -54,12 +61,12 @@ export function ProtocolDetailModal({
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-          <div className="md:col-span-5 bg-[#F2ECE7] min-h-[260px] md:min-h-full">
+          <div className="md:col-span-5 bg-[#F2ECE7] aspect-[4/3] sm:aspect-[3/2] md:aspect-auto md:min-h-full overflow-hidden">
             <SafeImage
               src={protocol.image}
               alt={protocol.imageAlt}
               objectPosition={protocol.objectPosition}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover sepia-[0.06] contrast-[1.02]"
               fallbackTitle={protocol.title}
             />
           </div>

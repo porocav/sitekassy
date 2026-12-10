@@ -14,71 +14,53 @@ export function HeroSection() {
   );
 
   return (
-    <section id="inicio" className="bg-paper-grain pt-2.5 sm:pt-4">
-      {/* 1. Hero Editorial em Tela Cheia Emoldurada */}
+    <section id="inicio" className="bg-paper-grain pt-20 sm:pt-22">
+      {/* 1. Hero Editorial em Campanha de Estúdio — Texto limpo à esquerda + Retrato 4:5 sem cortes à direita */}
       <div className="max-w-[1380px] mx-auto px-2.5 sm:px-5">
-        <div className="relative w-full min-h-[76vh] sm:min-h-[82vh] max-h-[840px] rounded-[20px] sm:rounded-[26px] overflow-hidden bg-[#332A26] flex flex-col justify-between shadow-editorial">
-          <motion.div
-            initial={{ scale: 1.04 }}
-            animate={{ scale: 1.005 }}
-            transition={{ duration: 1.15, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 will-change-transform"
-          >
-            <SafeImage
-              src={STUDIO_ASSETS.heroEditorial}
-              alt="Retrato em close suave destacando sobrancelhas naturais desenhadas para o rosto e pele luminosa"
-              className="w-full h-full object-cover object-[56%_22%] sm:object-[50%_20%]"
-              fallbackTitle="Kassy Araújo"
-              loading="eager"
-            />
-          </motion.div>
-
-          {/* Top whisper scrim apenas para nitidez do cabeçalho transparente */}
+        <div className="relative w-full rounded-[22px] sm:rounded-[28px] overflow-hidden bg-[#332A26] text-[#FAF8F5] shadow-editorial ring-1 ring-inset ring-[#FAF8F5]/12">
+          {/* Atmosfera quente sutil de clínica premium */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#262220]/34 via-[#262220]/10 to-transparent"
-          />
-          {/* Scrim suave concentrado no canto inferior esquerdo para preservar o rosto totalmente livre e luminoso */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_18%_92%,rgba(38,34,32,0.74)_0%,rgba(38,34,32,0.34)_48%,transparent_78%)] sm:bg-[radial-gradient(ellipse_56%_56%_at_16%_92%,rgba(38,34,32,0.72)_0%,rgba(38,34,32,0.28)_52%,transparent_80%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(154,112,106,0.22),transparent_58%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#262220]/45 via-[#262220]/12 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[20px] sm:rounded-[26px] ring-1 ring-inset ring-[#FAF8F5]/16"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(38,34,32,0.55),transparent_60%)]"
           />
 
-          <div className="h-24 sm:h-28 shrink-0" aria-hidden="true" />
-
-          {/* Bloco compacto no canto inferior esquerdo — assinatura visual discreta + CTA único */}
-          <div className="relative z-10 px-6 sm:px-11 lg:px-14 pb-7 sm:pb-10 pt-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="relative z-10 max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-14 py-9 sm:py-12 lg:py-14 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Coluna Editorial Esquerda — zero ruído visual atrás da tipografia */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-[340px] sm:max-w-[410px] lg:max-w-[440px]"
+              className="md:col-span-6 lg:col-span-6 max-w-xl"
             >
-              <KassyArchMark className="w-12 h-2 text-[#F2E6E2]/80 mb-3" />
-              <h1 className="font-serif font-normal text-[#FAF8F5] leading-[1.05] tracking-[-0.015em] text-[clamp(1.85rem,3.1vw,2.95rem)] drop-shadow-[0_1px_12px_rgba(38,34,32,0.25)]">
+              <div className="flex items-center gap-3 mb-4">
+                <KassyArchMark className="w-11 h-2 text-[#D7BDB8]/90 shrink-0" />
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#E6D2CE]">
+                  Visagismo · Naturalidade · Madalena, Recife
+                </p>
+              </div>
+
+              <h1 className="font-serif font-normal text-[#FAF8F5] leading-[1.02] tracking-[-0.018em] text-[clamp(2.15rem,4.1vw,3.85rem)]">
                 Sobrancelhas desenhadas
-                <span className="block italic font-normal text-[#F2E6E2] mt-0.5">
+                <span className="block italic font-normal text-[#F2E6E2] mt-1">
                   para o seu rosto
                 </span>
               </h1>
-              <p className="mt-3 text-[13px] sm:text-[14px] leading-[1.55] font-light tracking-[0.01em] text-[#FAF8F5]/92 max-w-[360px]">
-                Visagismo sob medida com fios naturais e mapeamento aprovado no espelho.
+
+              <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.68] font-light text-[#FAF8F5]/90 max-w-md">
+                Atendimento individual sem pressa: você aprova o mapeamento no espelho antes de
+                qualquer remoção, garantindo fios naturais e olhar descansado.
               </p>
 
-              <div className="mt-5">
+              <div className="mt-7 flex flex-wrap items-center gap-5">
                 <a
                   href={heroWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="atelier-cta inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-[#7D5550]/95 hover:bg-[#5F483F] text-[#FFFFFF] text-[12.5px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 shadow-sm ring-1 ring-[#FAF8F5]/22 backdrop-blur-xs"
+                  className="atelier-cta inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#7D5550] hover:bg-[#9A706A] text-[#FFFFFF] text-[13px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 shadow-sm ring-1 ring-[#FAF8F5]/22"
                 >
                   <span>Agendar meu horário</span>
                   <span className="w-7 h-7 rounded-full bg-[#FAF8F5] text-[#262220] flex items-center justify-center">
@@ -89,11 +71,43 @@ export function HeroSection() {
                   </span>
                 </a>
               </div>
+
+              <p className="mt-7 pt-5 border-t border-[#FAF8F5]/14 text-[12px] text-[#E6DBD4]/82 tabular-nums">
+                Terça a Sexta 09h–19h30 · Sábado 09h–16h · Atendimento com hora marcada
+              </p>
             </motion.div>
 
-            <span className="text-[12px] text-[#FAF8F5]/82 hidden md:inline tabular-nums shrink-0 drop-shadow-[0_1px_8px_rgba(38,34,32,0.3)]">
-              Terça a Sábado · 09h às 19h30 · Jardins
-            </span>
+            {/* Coluna Fotográfica Direita — Proporção nativa 4:5 protegida, tratamento tonal quente e vinheta editorial */}
+            <motion.div
+              initial={{ opacity: 0.85, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="md:col-span-6 lg:col-span-6 flex justify-center md:justify-end"
+            >
+              <div className="relative w-full max-w-[390px] sm:max-w-[430px] lg:max-w-[460px] aspect-[4/5] rounded-[20px] overflow-hidden bg-[#262220] shadow-editorial-lg ring-1 ring-inset ring-[#FAF8F5]/18">
+                <SafeImage
+                  src={STUDIO_ASSETS.kassyPortrait}
+                  alt="Kassy Araújo no estúdio — Designer de sobrancelhas e especialista em estética facial"
+                  className="w-full h-full object-cover scale-[1.16] origin-[54%_58%] sepia-[0.14] saturate-[0.82] contrast-[1.05] brightness-[0.97]"
+                  fallbackTitle="Kassy Araújo"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+                {/* Vinheta periférica quente para suavizar prateleiras ao fundo e concentrar luz no rosto */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_68%_72%_at_52%_40%,transparent_46%,rgba(38,34,32,0.46)_100%)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#262220]/65 via-[#262220]/15 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[20px] ring-1 ring-inset ring-[#FAF8F5]/14"
+                />
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>

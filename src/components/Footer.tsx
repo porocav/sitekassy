@@ -39,13 +39,13 @@ export function Footer({ onNavigateSection }: FooterProps) {
         className="py-16 sm:py-24 bg-paper-grain scroll-mt-16"
       >
         <div className="max-w-[1220px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-stretch">
             {/* Mapa emoldurado em alta legibilidade */}
-            <div className="lg:col-span-6 rounded-[20px] overflow-hidden border border-[#E4D9D2] bg-[#F2ECE7] min-h-[320px] sm:min-h-[400px] flex flex-col">
+            <div className="rounded-[20px] overflow-hidden border border-[#E4D9D2] bg-[#F2ECE7] min-h-[320px] sm:min-h-[400px] flex flex-col">
               <div className="relative flex-1 min-h-[280px]">
                 <iframe
-                  title="Mapa de localização do estúdio Kassy Araújo nos Jardins, São Paulo"
-                  src="https://www.google.com/maps?q=Av.+Rep%C3%BAblica+do+L%C3%ADbano,+1420,+Jardins,+S%C3%A3o+Paulo&output=embed"
+                  title="Mapa de localização do estúdio Kassy Araújo na Madalena, Recife"
+                  src="https://www.google.com/maps?q=Estrada+dos+Rem%C3%A9dios,+2123,+Madalena,+Recife+-+PE&output=embed"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="w-full h-full min-h-[290px] border-0 grayscale-[18%] sepia-[12%] contrast-[0.96]"
@@ -71,7 +71,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
             </div>
 
             {/* Horários & Convite Final para Agendamento */}
-            <div className="lg:col-span-6 rounded-[20px] bg-[#F2ECE7] border border-[#E4D9D2] p-7 sm:p-10 flex flex-col justify-between gap-8">
+            <div className="rounded-[20px] bg-[#F2ECE7] border border-[#E4D9D2] p-7 sm:p-10 flex flex-col justify-between gap-8">
               <div>
                 <div className="flex items-center gap-3 mb-2.5">
                   <KassyArchMark className="w-10 h-2 text-[#9A706A]" />

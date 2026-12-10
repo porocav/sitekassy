@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppUrl, FAQ_ITEMS } from '../data/studioData';
+import { KassyArchMark } from './HallmarkMarks';
 
 function HairlineToggle({ isOpen }: { isOpen: boolean }) {
   return (
@@ -28,10 +29,11 @@ export function AccordionSection() {
   return (
     <section
       id="duvidas"
-      className="py-16 sm:py-22 bg-[#FFFFFF] border-y border-[#E4D9D2] scroll-mt-16"
+      className="py-16 sm:py-24 bg-[#FFFFFF] border-y border-[#E4D9D2] scroll-mt-16"
     >
       <div className="max-w-[900px] mx-auto px-5 sm:px-8">
         <div className="text-center">
+          <KassyArchMark className="w-10 h-2 text-[#9A706A] mx-auto mb-2.5" />
           <p className="text-[11px] uppercase tracking-[0.18em] text-[#7D5550] mb-2">
             Transparência antes da visita
           </p>
@@ -98,25 +100,18 @@ export function AccordionSection() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[16px] bg-[#FAF8F5] border border-[#E4D9D2] px-6 py-5">
-          <p className="text-[13.5px] font-light text-[#5F5651] text-center sm:text-left">
-            Ficou com alguma dúvida específica sobre seus fios ou pele?
-          </p>
+        <p className="mt-8 text-center text-[13.5px] font-light text-[#5F5651]">
+          Ficou com alguma dúvida específica sobre seus fios ou pele?{' '}
           <a
             href={faqWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="atelier-cta inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#7D5550] hover:bg-[#5F483F] text-[#FFFFFF] text-[12.5px] font-medium whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 font-medium text-[#7D5550] hover:text-[#262220] underline underline-offset-4 decoration-[#7D5550]/45 hover:decoration-[#262220] transition-colors"
           >
-            <span>Agendar pelo WhatsApp</span>
-            <span className="w-6 h-6 rounded-full bg-[#FAF8F5] text-[#262220] flex items-center justify-center">
-              <ArrowRight
-                className="atelier-cta-icon w-3.5 h-3.5 stroke-[1.8]"
-                aria-hidden="true"
-              />
-            </span>
+            <span>Fale direto com a Kassy no WhatsApp</span>
+            <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.7]" aria-hidden="true" />
           </a>
-        </div>
+        </p>
       </div>
     </section>
   );

@@ -70,16 +70,10 @@ export function Header({ onNavigateSection }: HeaderProps) {
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         isScrolled
           ? 'bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E4D9D2] py-0'
-          : 'bg-transparent border-b border-transparent pt-3 sm:pt-5'
+          : 'bg-[#FAF8F5]/92 backdrop-blur-sm border-b border-[#E4D9D2]/50 py-0'
       }`}
     >
-      <div
-        className={`mx-auto flex items-center justify-between gap-8 transition-all duration-300 ${
-          isScrolled
-            ? 'max-w-[1260px] px-5 sm:px-8 h-16'
-            : 'max-w-[1320px] px-7 sm:px-12 h-16'
-        }`}
-      >
+      <div className="mx-auto flex items-center justify-between gap-8 max-w-[1260px] px-5 sm:px-8 h-16">
         {/* Zone 1: Brand mark */}
         <a
           href="#inicio"
@@ -88,7 +82,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm"
         >
           <BrandLogo
-            variant={isScrolled ? 'light' : 'dark'}
+            variant="light"
             size="sm"
             className="h-[38px] sm:h-[46px] w-auto"
           />
@@ -97,9 +91,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Navegação principal"
-          className={`hidden md:flex items-center gap-6 lg:gap-8 text-[13px] font-normal tracking-[0.02em] transition-colors ${
-            isScrolled ? 'text-[#5F5651]' : 'text-[#FAF8F5]/92'
-          }`}
+          className="hidden md:flex items-center gap-6 lg:gap-8 text-[13px] font-normal tracking-[0.02em] text-[#262220]/85 transition-colors"
         >
           {NAV_LINKS.map((link) => {
             const isActive = isScrolled && activeHref === link.href;
@@ -109,12 +101,10 @@ export function Header({ onNavigateSection }: HeaderProps) {
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:duration-200 ${
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:origin-left after:bg-[#7D5550] after:transition-transform after:duration-200 ${
                   isActive
-                    ? 'text-[#262220] font-medium after:scale-x-100 after:bg-[#7D5550]'
-                    : isScrolled
-                      ? 'after:scale-x-0 hover:after:scale-x-100 hover:text-[#262220] after:bg-[#7D5550]'
-                      : 'after:scale-x-0 hover:after:scale-x-100 hover:text-[#FFFFFF] after:bg-[#FFFFFF]'
+                    ? 'text-[#262220] font-medium after:scale-x-100'
+                    : 'after:scale-x-0 hover:after:scale-x-100 hover:text-[#262220]'
                 }`}
               >
                 {link.label}
@@ -129,11 +119,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
             href={whatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`atelier-cta hidden sm:inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full text-[12.5px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 ${
-              isScrolled
-                ? 'bg-[#7D5550] text-[#FFFFFF] hover:bg-[#5F483F]'
-                : 'border border-[#FFFFFF]/55 bg-[#262220]/30 backdrop-blur-xs text-[#FFFFFF] hover:bg-[#7D5550] hover:border-[#7D5550]'
-            }`}
+            className="atelier-cta hidden sm:inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#7D5550] hover:bg-[#5F483F] text-[#FFFFFF] text-[12.5px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0 shadow-xs"
           >
             <span>Agendar pelo WhatsApp</span>
             <span className="w-6 h-6 rounded-full bg-[#FAF8F5] text-[#262220] flex items-center justify-center">
@@ -149,11 +135,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileMenuOpen}
-            className={`md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors cursor-pointer ${
-              isScrolled
-                ? 'text-[#262220] hover:bg-[#F2ECE7]'
-                : 'text-[#FFFFFF] bg-[#262220]/34 backdrop-blur-xs'
-            }`}
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full text-[#262220] bg-[#FAF8F5]/75 hover:bg-[#F2ECE7] backdrop-blur-xs transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5 stroke-[1.6]" />

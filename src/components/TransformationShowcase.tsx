@@ -15,6 +15,7 @@ export function TransformationShowcase() {
   const [isDragging, setIsDragging] = useState(false);
 
   const current = TRANSFORMATION_CASES[activeIdx];
+  const hasRealBeforeAfter = Boolean(current.beforeSrc);
   const caseWhatsAppUrl = buildWhatsAppUrl(
     `Olá Kassy! Vi os resultados de ${current.protocolName} no site e quero agendar meu design.`
   );
@@ -80,10 +81,10 @@ export function TransformationShowcase() {
           </div>
         </div>
 
-        {/* Comparativo Antes & Depois */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          <div className="lg:col-span-6 flex">
-            <div className="relative w-full aspect-square sm:aspect-[4/4.2] lg:aspect-auto lg:min-h-[470px] rounded-[18px] overflow-hidden bg-[#262220] ring-1 ring-inset ring-[#FFFFFF]/14 select-none">
+        {/* Comparativo Antes & Depois em proporção retrato 3:4 real */}
+        <div className="grid grid-cols-1 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[440px_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
+          <div className="flex justify-center md:justify-start items-center">
+            <div className="relative w-full max-w-[440px] md:max-w-none aspect-[3/4] rounded-[18px] overflow-hidden bg-[#262220] ring-1 ring-inset ring-[#FFFFFF]/14 select-none">
               <input
                 type="range"
                 min={10}
@@ -98,25 +99,51 @@ export function TransformationShowcase() {
                 className="peer absolute inset-0 z-20 w-full h-full opacity-0 cursor-ew-resize"
               />
 
-              <SafeImage
-                src={current.src}
-                alt={`Depois — ${current.alt}`}
-                objectPosition={current.objectPosition}
-                className="w-full h-full object-cover"
-                fallbackTitle={current.label}
-              />
+              <div className="w-full h-full overflow-hidden">
+                <div
+                  className="w-full h-full"
+                  style={
+                    current.afterTransform
+                      ? {
+                          transform: current.afterTransform,
+                          transformOrigin: '50% 50%',
+                        }
+                      : undefined
+                  }
+                >
+                  <SafeImage
+                    src={current.src}
+                    alt={`Depois — ${current.alt}`}
+                    objectPosition={current.objectPosition}
+                    className="w-full h-full object-cover"
+                    fallbackTitle={current.label}
+                  />
+                </div>
+              </div>
 
               <div
                 className="absolute inset-0 overflow-hidden"
                 style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               >
                 <img
-                  src={current.src}
+                  src={current.beforeSrc ?? current.src}
                   alt={`Antes — ${current.alt}`}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  style={{ objectPosition: current.objectPosition }}
-                  className="w-full h-full object-cover saturate-[0.55] contrast-[0.87] brightness-[0.94] sepia-[0.06]"
+                  style={{
+                    objectPosition: current.objectPosition,
+                    ...(current.beforeTransform
+                      ? {
+                          transform: current.beforeTransform,
+                          transformOrigin: '50% 50%',
+                        }
+                      : {}),
+                  }}
+                  className={`w-full h-full object-cover ${
+                    hasRealBeforeAfter
+                      ? ''
+                      : 'saturate-[0.55] contrast-[0.87] brightness-[0.94] sepia-[0.06]'
+                  }`}
                 />
               </div>
 
@@ -135,7 +162,7 @@ export function TransformationShowcase() {
                 </span>
               </div>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 py-4 bg-gradient-to-t from-[#262220]/84 via-[#262220]/32 to-transparent flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-[#FAF8F5]">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-5 py-4 bg-gradient-to-t from-[#262220]/88 via-[#262220]/35 to-transparent flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-[#FAF8F5]">
                 <span
                   className={`transition-opacity duration-150 ${
                     sliderPos < 26 ? 'opacity-30' : 'opacity-100'
@@ -159,7 +186,7 @@ export function TransformationShowcase() {
             initial={{ opacity: 0.45, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex flex-col justify-between py-1"
+            className="min-w-0 flex flex-col justify-between py-1"
           >
             <div>
               <p className="text-[12px] tracking-[0.06em] text-[#E6D2CE] tabular-nums">
@@ -248,7 +275,7 @@ export function TransformationShowcase() {
         {/* Link editorial para resultados contínuos no Instagram */}
         <div className="mt-10 pt-6 border-t border-[#FFFFFF]/12 flex flex-wrap items-center justify-between gap-4 text-[12.5px] text-[#E6D2CE]">
           <span>
-            Todos os atendimentos são fotografados apenas com autorização da cliente e luz natural.
+            Todos os atendimentos são fotografados apenas com autorização do cliente e luz natural.
           </span>
           <a
             href={STUDIO_INFO.instagramUrl}

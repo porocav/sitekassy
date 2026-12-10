@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, ShieldCheck, Sparkles } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   PROCESS_STEPS,
@@ -16,7 +16,7 @@ export function IntroAndGallerySection() {
 
   return (
     <>
-      {/* 5. Como funciona o atendimento (colunas arquitetônicas com filetes, sem caixas repetidas) */}
+      {/* 5. Como funciona o atendimento (colunas arquitetônicas com filetes e link editorial discreto) */}
       <section
         id="como-funciona"
         className="py-16 sm:py-24 bg-[#F2ECE7]/70 border-y border-[#E4D9D2] scroll-mt-16"
@@ -40,15 +40,10 @@ export function IntroAndGallerySection() {
               href={processWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="atelier-cta self-start md:self-auto inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-[#7D5550] hover:bg-[#5F483F] text-[#FFFFFF] text-[12.5px] font-medium whitespace-nowrap shrink-0"
+              className="self-start md:self-auto inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7D5550] hover:text-[#262220] underline underline-offset-4 decoration-[#7D5550]/45 hover:decoration-[#262220] transition-colors whitespace-nowrap shrink-0"
             >
-              <span>Agendar meu horário</span>
-              <span className="w-7 h-7 rounded-full bg-[#FAF8F5] text-[#262220] flex items-center justify-center">
-                <ArrowRight
-                  className="atelier-cta-icon w-3.5 h-3.5 stroke-[1.8]"
-                  aria-hidden="true"
-                />
-              </span>
+              <span>Agendar avaliação pelo WhatsApp</span>
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.7]" aria-hidden="true" />
             </a>
           </div>
 
@@ -91,59 +86,44 @@ export function IntroAndGallerySection() {
         </div>
       </section>
 
-      {/* 6. Sobre a profissional: dossiê editorial com foto, história, certificações, biossegurança e ativos */}
+      {/* 6. Sobre a profissional: retrato único de altura total + dossiê editorial */}
       <section id="sobre" className="py-16 sm:py-24 bg-paper-grain scroll-mt-16">
         <div className="max-w-[1220px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Esquerda: Retrato oficial da profissional + Ambiente acolhedor */}
-            <div className="lg:col-span-5 grid grid-cols-12 gap-4 items-end">
-              <div className="col-span-8">
-                <div className="relative aspect-[3/4] w-full rounded-[18px] overflow-hidden bg-[#E6DBD4] shadow-editorial">
-                  <SafeImage
-                    src={STUDIO_ASSETS.kassyPortrait}
-                    alt="Retrato de Kassy Araújo, especialista em design de sobrancelhas e visagismo"
-                    className="w-full h-full object-cover object-[50%_20%] scale-[1.48] origin-[50%_26%] kassy-portrait-grade"
-                    fallbackTitle="Kassy Araújo"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#332A26]/30 via-transparent to-[#9A706A]/10"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#FFFFFF]/20 rounded-[18px]"
-                  />
-                </div>
-              </div>
-
-              <div className="col-span-4 space-y-3.5">
-                <div className="aspect-[3/4] rounded-[14px] overflow-hidden bg-[#F2ECE7] border border-[#E4D9D2]">
-                  <SafeImage
-                    src={STUDIO_ASSETS.studioInterior}
-                    alt="Ambiente clínico acolhedor do estúdio Kassy Araújo com iluminação natural"
-                    className="w-full h-full object-cover"
-                    fallbackTitle="Estúdio"
-                  />
-                </div>
-                <KassyArchMark className="w-10 h-2 text-[#9A706A]" />
-                <p className="font-serif italic text-[15px] leading-snug text-[#7D5550]">
-                  “Cada olhar pede calma, medida exata e respeito aos fios.”
-                </p>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-[310px_minmax(0,1fr)] lg:grid-cols-[380px_minmax(0,1fr)] gap-8 md:gap-10 lg:gap-14 items-stretch">
+            {/* Esquerda: Retrato oficial único preenchendo toda a altura da coluna */}
+            <div className="relative w-full aspect-[3/4] md:aspect-auto md:h-full md:min-h-[480px] rounded-[20px] overflow-hidden bg-[#E6DBD4] shadow-editorial">
+              <SafeImage
+                src={STUDIO_ASSETS.heroKassyPro}
+                alt="Retrato de Kassy Araújo, especialista em design de sobrancelhas e visagismo"
+                objectPosition="50% 22%"
+                className="w-full h-full object-cover"
+                fallbackTitle="Kassy Araújo"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#332A26]/20 via-transparent to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#FFFFFF]/20 rounded-[20px]"
+              />
             </div>
 
             {/* Direita: História + Dossiê em filetes editoriais */}
-            <div className="lg:col-span-7 space-y-7">
+            <div className="min-w-0 flex flex-col justify-center space-y-7">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#7D5550] mb-2">
-                  Sobre a profissional · +8 anos de prática
-                </p>
+                <div className="flex items-center gap-3 mb-2.5">
+                  <KassyArchMark className="w-10 h-2 text-[#9A706A]" />
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#7D5550]">
+                    Sobre a profissional · +8 anos de prática
+                  </p>
+                </div>
                 <h2 className="font-serif font-normal text-[#262220] leading-[1.06] tracking-[-0.012em] text-[clamp(2.1rem,3.4vw,2.95rem)]">
                   Prazer, <span className="italic text-[#7D5550]">Kassy Araújo</span>
                 </h2>
                 <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.74] font-light text-[#5F5651]">
                   Especialista em visagismo aplicado ao olhar, construí meu estúdio com uma proposta
-                  clara: atender uma mulher por vez, em ambiente reservado, entregando sobrancelhas
+                  clara: atender uma pessoa por vez, com calma e precisão, entregando sobrancelhas
                   que valorizam sua expressão natural — sem moldes prontos, sem excessos e sem
                   irritação na pele.
                 </p>
@@ -200,15 +180,10 @@ export function IntroAndGallerySection() {
                   href={processWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="atelier-cta inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#7D5550] hover:bg-[#5F483F] text-[#FFFFFF] text-[12.5px] font-medium whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7D5550] hover:text-[#262220] underline underline-offset-4 decoration-[#7D5550]/45 hover:decoration-[#262220] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Agendar pelo WhatsApp</span>
-                  <span className="w-6 h-6 rounded-full bg-[#FAF8F5] text-[#262220] flex items-center justify-center">
-                    <ArrowRight
-                      className="atelier-cta-icon w-3.5 h-3.5 stroke-[1.8]"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <span>Conversar pelo WhatsApp</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.7]" aria-hidden="true" />
                 </a>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { buildWhatsAppUrl, type Protocol } from './data/studioData';
 import { AccordionSection } from './components/AccordionSection';
 import { Footer } from './components/Footer';
@@ -13,6 +13,16 @@ import { TransformationShowcase } from './components/TransformationShowcase';
 
 export default function App() {
   const [activeProtocol, setActiveProtocol] = useState<Protocol | null>(null);
+  const [showFloatingCta, setShowFloatingCta] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowFloatingCta(window.scrollY > 360);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNavigateSection = useCallback((href: string) => {
     const id = href.replace('#', '');
@@ -62,14 +72,18 @@ export default function App() {
         <Footer onNavigateSection={handleNavigateSection} />
       </div>
 
-      {/* Botão Flutuante do WhatsApp (+55 81 98773-5295) visível em mobile, tablet e desktop */}
+      {/* Botão Flutuante do WhatsApp: sempre acessível no mobile; no desktop surge após a dobra inicial para evitar repetição com o cabeçalho */}
       <a
         href={quickWhatsAppUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Agendar pelo WhatsApp com Kassy Araújo (+55 81 98773-5295)"
         title="Agendar pelo WhatsApp"
-        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-5 sm:right-5 z-50 flex items-center justify-center gap-2.5 w-14 h-14 md:w-auto md:h-12 md:px-4 rounded-full bg-[#1B7F46] hover:bg-[#156939] active:scale-95 text-[#FFFFFF] shadow-[0_12px_28px_-6px_rgba(27,127,70,0.55)] ring-2 ring-[#FAF8F5]/85 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B7F46]"
+        className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-5 sm:right-5 z-50 flex items-center justify-center gap-2.5 w-14 h-14 md:w-auto md:h-12 md:px-4 rounded-full bg-[#1B7F46] hover:bg-[#156939] active:scale-95 text-[#FFFFFF] shadow-[0_12px_28px_-6px_rgba(27,127,70,0.55)] ring-2 ring-[#FAF8F5]/85 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B7F46] ${
+          showFloatingCta
+            ? 'sm:opacity-100 sm:translate-y-0 sm:pointer-events-auto'
+            : 'sm:opacity-0 sm:translate-y-3 sm:pointer-events-none'
+        }`}
       >
         <WhatsAppIcon className="w-6 h-6 md:w-5 md:h-5 shrink-0" />
         <span className="hidden md:inline text-[13px] font-medium tracking-[0.01em] whitespace-nowrap shrink-0">
