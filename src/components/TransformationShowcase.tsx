@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Instagram } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
@@ -13,6 +13,18 @@ export function TransformationShowcase() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const isDraggingRef = useRef(false);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const updateSliderFromClientX = useCallback((clientX: number) => {
+    const el = sliderRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const rawPct = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.min(92, Math.max(8, rawPct));
+    setSliderPos(clamped);
+  }, []);
 
   const current = TRANSFORMATION_CASES[activeIdx];
   const hasRealBeforeAfter = Boolean(current.beforeSrc);
@@ -84,22 +96,61 @@ export function TransformationShowcase() {
         {/* Comparativo Antes & Depois em proporção retrato 3:4 real */}
         <div className="grid grid-cols-1 md:grid-cols-[300px_minmax(0,1fr)] lg:grid-cols-[440px_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
           <div className="flex justify-center md:justify-start items-center">
-            <div className="relative w-full max-w-[440px] md:max-w-none aspect-[3/4] rounded-[18px] overflow-hidden bg-[#262220] ring-1 ring-inset ring-[#FFFFFF]/14 select-none">
-              <input
-                type="range"
-                min={10}
-                max={90}
-                value={sliderPos}
-                onChange={(e) => setSliderPos(Number(e.target.value))}
-                onPointerDown={() => setIsDragging(true)}
-                onPointerUp={() => setIsDragging(false)}
-                onPointerCancel={() => setIsDragging(false)}
-                onBlur={() => setIsDragging(false)}
-                aria-label={`Arrastar comparativo antes e depois de ${current.label}`}
-                className="peer absolute inset-0 z-20 w-full h-full opacity-0 cursor-ew-resize"
-              />
-
-              <div className="w-full h-full overflow-hidden">
+            <div
+              ref={sliderRef}
+              role="slider"
+              tabIndex={0}
+              aria-label={`Arrastar comparativo antes e depois de ${current.label}`}
+              aria-valuemin={8}
+              aria-valuemax={92}
+              aria-valuenow={Math.round(sliderPos)}
+              onPointerDown={(e) => {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                try {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                  // Ignora eventos sintéticos sem pointerId ativo
+                }
+                isDraggingRef.current = true;
+                setIsDragging(true);
+                updateSliderFromClientX(e.clientX);
+              }}
+              onPointerMove={(e) => {
+                if (!isDraggingRef.current) return;
+                updateSliderFromClientX(e.clientX);
+              }}
+              onPointerUp={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture(e.pointerId);
+                }
+                isDraggingRef.current = false;
+                setIsDragging(false);
+              }}
+              onPointerCancel={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture(e.pointerId);
+                }
+                isDraggingRef.current = false;
+                setIsDragging(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  setSliderPos((prev) => Math.max(8, prev - 5));
+                } else if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  setSliderPos((prev) => Math.min(92, prev + 5));
+                } else if (e.key === 'Home') {
+                  e.preventDefault();
+                  setSliderPos(8);
+                } else if (e.key === 'End') {
+                  e.preventDefault();
+                  setSliderPos(92);
+                }
+              }}
+              className="group/slider relative w-full max-w-[440px] md:max-w-none aspect-[3/4] rounded-[18px] overflow-hidden bg-[#262220] ring-1 ring-inset ring-[#FFFFFF]/14 select-none touch-pan-y cursor-ew-resize focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6D2CE]"
+            >
+              <div className="pointer-events-none w-full h-full overflow-hidden">
                 <div
                   className="w-full h-full"
                   style={
@@ -115,20 +166,22 @@ export function TransformationShowcase() {
                     src={current.src}
                     alt={`Depois — ${current.alt}`}
                     objectPosition={current.objectPosition}
-                    className="w-full h-full object-cover"
+                    draggable={false}
+                    className="w-full h-full object-cover select-none"
                     fallbackTitle={current.label}
                   />
                 </div>
               </div>
 
               <div
-                className="absolute inset-0 overflow-hidden"
+                className="pointer-events-none absolute inset-0 overflow-hidden"
                 style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
               >
                 <img
                   src={current.beforeSrc ?? current.src}
                   alt={`Antes — ${current.alt}`}
                   loading="lazy"
+                  draggable={false}
                   referrerPolicy="no-referrer"
                   style={{
                     objectPosition: current.objectPosition,
@@ -139,7 +192,7 @@ export function TransformationShowcase() {
                         }
                       : {}),
                   }}
-                  className={`w-full h-full object-cover ${
+                  className={`w-full h-full object-cover select-none ${
                     hasRealBeforeAfter
                       ? ''
                       : 'saturate-[0.55] contrast-[0.87] brightness-[0.94] sepia-[0.06]'
@@ -149,11 +202,11 @@ export function TransformationShowcase() {
 
               <div
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 z-10 w-px bg-[#FAF8F5]/95 pointer-events-none peer-focus-visible:[&>span]:ring-4 peer-focus-visible:[&>span]:ring-[#E6D2CE]/70"
+                className="pointer-events-none absolute top-0 bottom-0 z-10 w-px bg-[#FAF8F5]/95"
                 style={{ left: `${sliderPos}%` }}
               >
                 <span
-                  className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#FAF8F5] text-[#262220] shadow-[0_10px_28px_-4px_rgba(0,0,0,0.45)] ring-2 ring-[#332A26]/20 flex items-center justify-center transition-transform duration-150 ${
+                  className={`pointer-events-auto touch-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#FAF8F5] text-[#262220] shadow-[0_10px_28px_-4px_rgba(0,0,0,0.45)] ring-2 ring-[#332A26]/20 group-focus-visible/slider:ring-4 group-focus-visible/slider:ring-[#E6D2CE]/70 flex items-center justify-center transition-transform duration-150 ${
                     isDragging ? 'scale-110' : 'scale-100'
                   }`}
                 >

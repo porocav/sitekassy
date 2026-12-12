@@ -9,6 +9,7 @@ interface SafeImageProps {
   objectPosition?: string;
   loading?: 'eager' | 'lazy';
   fetchPriority?: 'high' | 'low' | 'auto';
+  draggable?: boolean;
 }
 
 export function SafeImage({
@@ -19,6 +20,7 @@ export function SafeImage({
   objectPosition,
   loading = 'lazy',
   fetchPriority = 'auto',
+  draggable,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -45,6 +47,7 @@ export function SafeImage({
       decoding={loading === 'eager' ? 'sync' : 'async'}
       fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
+      draggable={draggable}
       onError={() => setHasError(true)}
       className={className}
       style={objectPosition ? { objectPosition } : undefined}
