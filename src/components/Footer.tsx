@@ -137,7 +137,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#FAF8F5]/14 items-start">
             <div className="md:col-span-5 space-y-4">
               <BrandLogo variant="dark" size="md" className="h-[44px] w-auto" />
-              <p className="text-[13.5px] leading-[1.68] font-light text-[#E6DBD4]/90 max-w-sm">
+              <p className="text-[13.5px] leading-[1.68] font-normal tracking-[0.006em] text-[#E6DBD4]/92 max-w-sm">
                 Design de sobrancelhas, henna suave, Brow Lamination e cuidados faciais com
                 visagismo personalizado e biossegurança clínica.
               </p>
@@ -147,7 +147,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Agendar pelo WhatsApp (+55 81 98773-5295)"
-                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors"
+                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F5]"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 </a>
@@ -156,14 +156,14 @@ export function Footer({ onNavigateSection }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram oficial @kassy_araujodesigner"
-                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors"
+                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F5]"
                 >
                   <Instagram className="w-4 h-4 stroke-[1.6]" aria-hidden="true" />
                 </a>
                 <a
                   href={`mailto:${STUDIO_INFO.email}`}
                   aria-label="Enviar e-mail para Kassy Araújo"
-                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors"
+                  className="w-10 h-10 rounded-full border border-[#FAF8F5]/30 flex items-center justify-center text-[#FAF8F5] hover:bg-[#FAF8F5] hover:text-[#262220] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF8F5]"
                 >
                   <Mail className="w-4 h-4 stroke-[1.6]" aria-hidden="true" />
                 </a>

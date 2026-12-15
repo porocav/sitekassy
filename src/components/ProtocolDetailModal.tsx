@@ -66,7 +66,7 @@ export function ProtocolDetailModal({
               src={protocol.image}
               alt={protocol.imageAlt}
               objectPosition={protocol.objectPosition}
-              className="w-full h-full object-cover sepia-[0.06] contrast-[1.02]"
+              className={`w-full h-full object-cover sepia-[0.06] contrast-[1.02] ${protocol.imageClassName ?? ''}`}
               fallbackTitle={protocol.title}
             />
           </div>

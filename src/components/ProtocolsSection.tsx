@@ -65,14 +65,20 @@ export function ProtocolsSection({ onViewProtocol }: ProtocolsSectionProps) {
                     type="button"
                     onClick={() => onViewProtocol(protocol)}
                     aria-label={`Ver etapas de ${protocol.title}`}
-                    className="relative block w-full aspect-[3/4] rounded-[18px] overflow-hidden bg-[#F2ECE7] border border-[#E4D9D2] ring-1 ring-inset ring-[#262220]/6 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5550]"
+                    className="relative block w-full aspect-[3/4] rounded-[18px] overflow-hidden bg-[#F2ECE7] border border-[#E4D9D2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7D5550]"
                   >
-                    <SafeImage
-                      src={protocol.image}
-                      alt={protocol.imageAlt}
-                      objectPosition={protocol.objectPosition}
-                      className="w-full h-full object-cover sepia-[0.06] contrast-[1.02] transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-                      fallbackTitle={protocol.title}
+                    <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.035]">
+                      <SafeImage
+                        src={protocol.image}
+                        alt={protocol.imageAlt}
+                        objectPosition={protocol.objectPosition}
+                        className={`w-full h-full object-cover sepia-[0.06] contrast-[1.02] ${protocol.imageClassName ?? ''}`}
+                        fallbackTitle={protocol.title}
+                      />
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_74%_76%_at_50%_46%,transparent_55%,rgba(38,34,32,0.22)_100%)]"
                     />
                   </button>
 

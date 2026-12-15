@@ -221,7 +221,7 @@ export function TransformationShowcase() {
                     sliderPos < 26 ? 'opacity-30' : 'opacity-100'
                   }`}
                 >
-                  Antes · Natural
+                  {hasRealBeforeAfter ? 'Antes · Natural' : 'Referência pré-design'}
                 </span>
                 <span
                   className={`transition-opacity duration-150 ${
@@ -255,7 +255,7 @@ export function TransformationShowcase() {
                   <span className="col-span-4 sm:col-span-3 text-[11.5px] uppercase tracking-[0.12em] text-[#E6D2CE] pt-0.5">
                     Desafio
                   </span>
-                  <p className="col-span-8 sm:col-span-9 font-light leading-[1.68] text-[#FAF8F5]/92">
+                  <p className="col-span-8 sm:col-span-9 font-normal tracking-[0.006em] leading-[1.68] text-[#FAF8F5]/92">
                     {current.challenge}
                   </p>
                 </div>
@@ -263,7 +263,7 @@ export function TransformationShowcase() {
                   <span className="col-span-4 sm:col-span-3 text-[11.5px] uppercase tracking-[0.12em] text-[#E6D2CE] pt-0.5">
                     Método
                   </span>
-                  <p className="col-span-8 sm:col-span-9 font-light leading-[1.68] text-[#FAF8F5]/92">
+                  <p className="col-span-8 sm:col-span-9 font-normal tracking-[0.006em] leading-[1.68] text-[#FAF8F5]/92">
                     {current.approach}
                   </p>
                 </div>
@@ -271,7 +271,7 @@ export function TransformationShowcase() {
                   <span className="col-span-4 sm:col-span-3 text-[11.5px] uppercase tracking-[0.12em] text-[#E6D2CE] pt-0.5">
                     Resultado
                   </span>
-                  <p className="col-span-8 sm:col-span-9 font-light leading-[1.68] text-[#FAF8F5]/92">
+                  <p className="col-span-8 sm:col-span-9 font-normal tracking-[0.006em] leading-[1.68] text-[#FAF8F5]/92">
                     {current.outcome}
                   </p>
                 </div>

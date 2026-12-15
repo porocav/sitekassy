@@ -26,6 +26,7 @@ export interface Protocol {
   image: string;
   imageAlt: string;
   objectPosition?: string;
+  imageClassName?: string;
   idealFor: string;
   steps: string[];
   postCare: string[];
@@ -96,7 +97,7 @@ export const STUDIO_INFO = {
     'Você aprova todo o mapeamento no espelho antes de qualquer remoção.',
   hours: [
     { day: 'Terça a Sexta', time: '09h - 18h00' },
-    { day: 'Sábado', time: '09h00 – 16h00' },
+    { day: 'Sábado', time: '09h - 16h00' },
     { day: 'Domingo e Segunda', time: 'Fechado' },
   ],
 } as const;
@@ -121,14 +122,15 @@ export const PROTOCOLS: Protocol[] = [
     tagline: 'Simetria suave alinhada às proporções do seu rosto',
     description:
       'Mapeamento visagista aprovado por você no espelho, limpeza gentil com pinça cirúrgica, compressa de camomila e sérum nutritivo.',
-    duration: '50 min',
-    durability: '20 a 30 dias',
+    duration: '40 min',
+    durability: '05 a 10 dias',
     priceFormatted: 'A partir de R$ 95',
     image: STUDIO_ASSETS.kassyMeasuring,
     imageAlt: 'Kassy Araújo realizando medição e design personalizado de sobrancelhas com precisão',
-    objectPosition: '50% 44%',
+    objectPosition: '50% 42%',
+    imageClassName: 'scale-[1.18] origin-[48%_44%]',
     idealFor:
-      'Mulheres que desejam expressão descansada, arco limpo e preservação dos fios naturais.',
+      'Pessoas que desejam expressão descansada, arco limpo e preservação dos fios naturais.',
     steps: [
       'Higienização facial suave com espuma botânica',
       'Mapeamento visagista aprovado no espelho',
@@ -147,8 +149,8 @@ export const PROTOCOLS: Protocol[] = [
     tagline: 'Preenchimento suave em degradê sem aspecto marcado',
     description:
       'Une o mapeamento visagista completo à aplicação estratégica de henna orgânica ajustada ao seu subtom para disfarçar falhas.',
-    duration: '60 min',
-    durability: '7 a 12 dias na pele',
+    duration: '50 min',
+    durability: '05 a 10 dias na pele',
     priceFormatted: 'A partir de R$ 125',
     image: STUDIO_ASSETS.hennaPrecision,
     imageAlt: 'Aplicação precisa de design com henna em sobrancelhas no estúdio Kassy Araújo',
@@ -173,7 +175,7 @@ export const PROTOCOLS: Protocol[] = [
     tagline: 'Fios alinhados, volume elegante e toque macio por semanas',
     description:
       'Realinhamento temporário da direção dos fios com efeito encorpado, design visagista e nutrição profunda com queratina vegetal.',
-    duration: '75 min',
+    duration: '60 min',
     durability: '45 a 60 dias',
     priceFormatted: 'A partir de R$ 190',
     image: STUDIO_ASSETS.clientDefinedBrows,
@@ -199,8 +201,8 @@ export const PROTOCOLS: Protocol[] = [
     tagline: 'Limpeza discreta que preserva a força e a naturalidade dos fios',
     description:
       'Remoção estratégica de excessos entre as sobrancelhas e contorno superior, mantendo o desenho reto, natural e sem aspecto afinado.',
-    duration: '40 min',
-    durability: '20 a 30 dias',
+    duration: '30 min',
+    durability: '05 a 10 dias',
     priceFormatted: 'A partir de R$ 85',
     image: STUDIO_ASSETS.menAfterProfile,
     imageAlt: 'Resultado natural de design de sobrancelhas masculino visto de perfil',
@@ -225,12 +227,13 @@ export const PROTOCOLS: Protocol[] = [
     tagline: 'Argiloterapia calmante e estímulo para fios afinados',
     description:
       'Higienização botânica, esfoliação enzimática suave, ativos fortalecedores e design conservador sem vermelhidão.',
-    duration: '65 min',
-    durability: '30 dias',
+    duration: '55 min',
+    durability: '05 a 10 dias',
     priceFormatted: 'A partir de R$ 155',
     image: STUDIO_ASSETS.kassyWorking,
     imageAlt: 'Kassy Araújo realizando atendimento cuidadoso de reconstrução e spa das sobrancelhas',
     objectPosition: '50% 40%',
+    imageClassName: 'scale-[1.16] origin-[46%_42%]',
     idealFor:
       'Peles sensíveis, fios enfraquecidos por pinçagem antiga e quem busca recuperar densidade.',
     steps: [
@@ -251,7 +254,7 @@ export const PROTOCOLS: Protocol[] = [
     tagline: 'Preparo facial iluminado e definição marcante para ocasiões',
     description:
       'Cuidado de pele, design completo e acabamento refinado do olhar para ensaios fotográficos, eventos e compromissos especiais.',
-    duration: '75 min',
+    duration: '60 min',
     durability: 'Evento e pós-cuidado',
     priceFormatted: 'A partir de R$ 210',
     image: STUDIO_ASSETS.editorialMakeup,
@@ -279,7 +282,7 @@ export const TRANSFORMATION_CASES: TransformationCase[] = [
     label: 'Design Masculino',
     title: 'Limpeza precisa preservando o formato natural masculino',
     protocolName: 'Design Masculino',
-    duration: '40 min',
+    duration: '30 min',
     maintenance: '05 a 10 dias',
     maintenanceNote: '*depende do tipo de pele/prazo variável',
     challenge:
@@ -304,7 +307,7 @@ export const TRANSFORMATION_CASES: TransformationCase[] = [
     label: 'Design & Simetria',
     title: 'Equilíbrio do olhar respeitando a leveza dos fios',
     protocolName: 'Design Personalizado',
-    duration: '50 min',
+    duration: '40 min',
     maintenance: '05 a 10 dias',
     maintenanceNote: '*depende do tipo de pele/prazo variável',
     challenge:
@@ -326,7 +329,7 @@ export const TRANSFORMATION_CASES: TransformationCase[] = [
     label: 'Henna & Definição',
     title: 'Sobrancelhas preenchidas com naturalidade no dia a dia',
     protocolName: 'Design com Henna',
-    duration: '60 min',
+    duration: '50 min',
     maintenance: '05 a 10 dias',
     maintenanceNote: '*depende do tipo de pele/prazo variável',
     challenge:
@@ -356,7 +359,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '02',
     title: 'Design & técnica sob medida',
-    duration: '35 a 55 min',
+    duration: '20 a 50 min',
     description:
       'Execução delicada na pinça cirúrgica, henna translúcida ou Brow Lamination com ativos botânicos que respeitam sua pele.',
     detail: 'Atendimento individual com conforto e biossegurança.',

@@ -49,7 +49,7 @@ export function HeroSection() {
                 </span>
               </h1>
 
-              <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.68] font-light text-[#FAF8F5]/90 max-w-md">
+              <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.68] font-normal tracking-[0.008em] text-[#FAF8F5]/92 max-w-md">
                 Atendimento individual sem pressa: você aprova o mapeamento no espelho antes de
                 qualquer remoção, garantindo fios naturais e olhar descansado.
               </p>
@@ -83,7 +83,7 @@ export function HeroSection() {
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="md:col-span-6 lg:col-span-6 flex justify-center md:justify-end"
             >
-              <div className="relative w-full max-w-[390px] sm:max-w-[430px] lg:max-w-[460px] aspect-[4/5] rounded-[20px] overflow-hidden bg-[#262220] shadow-editorial-lg ring-1 ring-inset ring-[#FAF8F5]/18">
+              <div className="relative w-full max-w-[390px] sm:max-w-[430px] lg:max-w-[460px] aspect-[4/5] rounded-[20px] overflow-hidden bg-[#262220] ring-1 ring-inset ring-[#FAF8F5]/18">
                 <SafeImage
                   src={STUDIO_ASSETS.kassyPortrait}
                   alt="Kassy Araújo no estúdio — Designer de sobrancelhas e especialista em estética facial"

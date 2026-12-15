@@ -73,7 +73,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
           : 'bg-[#FAF8F5]/92 backdrop-blur-sm border-b border-[#E4D9D2]/50 py-0'
       }`}
     >
-      <div className="mx-auto flex items-center justify-between gap-3 lg:gap-8 max-w-[1260px] px-4 md:px-5 lg:px-8 h-16">
+      <div className="mx-auto flex items-center justify-between gap-3 lg:gap-8 max-w-[1260px] px-4 md:px-5 lg:px-8 h-14 sm:h-16">
         {/* Zone 1: Brand mark */}
         <a
           href="#inicio"
@@ -165,7 +165,7 @@ export function Header({ onNavigateSection }: HeaderProps) {
           <div
             aria-hidden="true"
             onClick={() => setMobileMenuOpen(false)}
-            className="md:hidden fixed inset-0 top-16 bg-[#262220]/25 backdrop-blur-[1px] -z-10"
+            className="md:hidden fixed inset-0 top-14 sm:top-16 bg-[#262220]/25 backdrop-blur-[1px] -z-10"
           />
           <div className="md:hidden mx-3 mt-2 rounded-[18px] bg-[#FAF8F5] border border-[#E4D9D2] px-6 py-5 shadow-editorial-lg">
             <nav aria-label="Menu móvel" className="flex flex-col divide-y divide-[#E4D9D2]/80">
